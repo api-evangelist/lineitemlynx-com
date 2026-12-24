@@ -64,18 +64,23 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-LineItemLynx provides a verification service for purchase orders in US businesses. It accepts draft USD purchase orders and reference catalogs, then checks line items against approved prices, quantity limits, and order history. The API flags discrepancies for review before ERP entry, supporting a sandbox with customer keys and credit‑based verification. It offers a prepaid credit pack ($10 for 100 verifications) and integrates with AWS Marketplace in private development.
+LineItemLynx checks structured USD purchase orders against caller-supplied SKU prices, units, quantity limits and order history before approval or ERP entry, returning the lines that need review with the expected price and dollar difference. US businesses can register a key for free and buy 100 verifications for $10 through Stripe Checkout at commerce.lineitemlynx.com. Each purchase needs buyer authorization and there is no automatic recharge. A separate AWS Marketplace x402 flow is documented at a proposed $0.10 per verification; the published AWS contract lists that endpoint as locked pending release. api.lineitemlynx.com is a synthetic sandbox.
 
-**Areas:** Purchase Order Verification · API · AWS Marketplace
+**Areas:** Purchase Order Verification · Purchase Orders · Procurement · Accounts Payable · Verification · AWS Marketplace
 
 ## LineItemLynx on APIs.io
 
 Everything profiled for LineItemLynx is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/lineitemlynx-com/](https://apis.io/providers/lineitemlynx-com/)** — or go straight to one of the APIs or properties below.
 
-### APIs (3)
+### APIs (8)
 
-- [LineItemLynx Health API](https://apis.io/apis/lineitemlynx-com/lineitemlynx-com-health-api/) — The Health API from LineItemLynx, for health.
+- [LineItemLynx Aws API](https://apis.io/apis/lineitemlynx-com/lineitemlynx-com-aws-api/) — The Aws API from LineItemLynx, for aws.
+- [LineItemLynx Balance API](https://apis.io/apis/lineitemlynx-com/lineitemlynx-com-balance-api/) — The Balance API from LineItemLynx, for balance.
+- [LineItemLynx Checkout API](https://apis.io/apis/lineitemlynx-com/lineitemlynx-com-checkout-api/) — The Checkout API from LineItemLynx, for checkout.
+- [LineItemLynx Register API](https://apis.io/apis/lineitemlynx-com/lineitemlynx-com-register-api/) — The Register API from LineItemLynx, for register.
 - [LineItemLynx Usage API](https://apis.io/apis/lineitemlynx-com/lineitemlynx-com-usage-api/) — The Usage API from LineItemLynx, for usage.
+- [LineItemLynx .well Known API](https://apis.io/apis/lineitemlynx-com/lineitemlynx-com-well-known-api/) — The .well Known API from LineItemLynx, for .well known.
+- [LineItemLynx Health API](https://apis.io/apis/lineitemlynx-com/lineitemlynx-com-health-api/) — The Health API from LineItemLynx, for health.
 - [LineItemLynx Verify API](https://apis.io/apis/lineitemlynx-com/lineitemlynx-com-verify-api/) — The Verify API from LineItemLynx, for verify.
 
 ### Published properties
@@ -87,6 +92,14 @@ Each property below is a page on APIs.io carrying the machine-readable artifact 
 Which operations an agent can call, which act, and which need a human in the loop.
 
 - [LineItemLynx Agentic Access](https://apis.io/agentic-access/lineitemlynx-com/lineitemlynx-com-agentic-access/)
+
+#### Overlays (3)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [LineItemLynx Aws Marketplace Api Overlay](https://apis.io/overlays/lineitemlynx-com/lineitemlynx-com-aws-marketplace-api-overlay/)
+- [LineItemLynx Commercial Api Overlay](https://apis.io/overlays/lineitemlynx-com/lineitemlynx-com-commercial-api-overlay/)
+- [LineItemLynx Sandbox Api Overlay](https://apis.io/overlays/lineitemlynx-com/lineitemlynx-com-sandbox-api-overlay/)
 
 #### Governance rules (1)
 
@@ -101,43 +114,58 @@ Authentication, trust centre, and vulnerability disclosure.
 - [LineItemLynx Authentication](https://apis.io/security/lineitemlynx-com/lineitemlynx-com-authentication/)
 - [LineItemLynx Domain Security](https://apis.io/security/lineitemlynx-com/lineitemlynx-com-domain-security/)
 
+#### Plans and pricing (1)
+
+Published plans, tiers and prices.
+
+- [LineItemLynx Plans Pricing](https://apis.io/plans/lineitemlynx-com/lineitemlynx-com-plans-pricing/)
+
+#### Rate limits (1)
+
+Published request limits.
+
+- [LineItemLynx Rate Limits](https://apis.io/rate-limits/lineitemlynx-com/lineitemlynx-com-rate-limits/)
+
 ## Where to find this API
 
 Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
 - [Website](https://lineitemlynx.com)
-- [Documentation](https://lineitemlynx.com/commercial-openapi.json)
-- [API reference](https://lineitemlynx.com/llms.txt)
+- [Documentation](https://lineitemlynx.com/commercial-guide.md)
+- [Getting started](https://lineitemlynx.com/commercial-guide.md)
+- [API reference](https://lineitemlynx.com/commercial-openapi.json)
 - [Pricing](https://lineitemlynx.com/#pricing)
+- [Terms of service](https://lineitemlynx.com/commercial-policy.html)
+- [Privacy policy](https://lineitemlynx.com/commercial-policy.html)
 
 ## API Evangelist rating
 
-**Kin Score 34.5** — thin · rubric 0.30.0 · scored 2026-12-12
+**Kin Score 47.7** — developing · rubric 0.30.0 · scored 2026-12-24
 
 | Facet | Score |
 |---|---|
-| Discoverability | 60.7 |
-| Contract quality | 51.3 |
-| Contract governance | 65.5 |
+| Discoverability | 75.0 |
+| Contract quality | 52.8 |
+| Contract governance | 31.8 |
 | Operational transparency | 0.0 |
-| Developer ergonomics | 33.3 |
-| Access clarity | 8.5 |
+| Developer ergonomics | 73.1 |
+| Access clarity | 40.9 |
 
-**Agent readiness 35.1** — agent-ready
+**Agent readiness 36.6** — agent-ready
 
 | Agent-readiness dimension | Result |
 |---|---|
 | Spec Presence | yes |
-| Agentic Access | unknown |
+| Agentic Access | derived (partial credit) |
 | Reversibility Documented | — |
-| MCP Server | documented (partial credit) |
+| MCP Server | — |
 | Auth Clarity | bearer (partial credit) |
 | Idempotency | verified |
-| Error Semantics | derived (partial credit) |
+| Error Semantics | documented (partial credit) |
 | OpenAPI Examples | partial |
-| Rate Limit Signal | — |
+| Rate Limit Signal | documented (partial credit) |
 | Event Surface Described | — |
-| Agent Skills | — |
+| Agent Skills | unknown |
 | Well Known Catalog | — |
 | Consent Identity | signal |
 | Agent Card | — |
@@ -147,14 +175,14 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
 | Pagination Ratio | na |
-| Operation Distinctiveness | na |
+| Operation Distinctiveness | distinct |
 | MCP Tool Quality | na |
 | Onboarding Descriptor | — |
 | Dns Aid Index | na |
 | Markdown Negotiation | na |
 | Unattended Agent Grants | na |
 
-**Regulatory alignment 10.8** — Horizontal (data, software, accessibility, platform)
+**Regulatory alignment 22.5** — Horizontal (data, software, accessibility, platform)
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/lineitemlynx-com/](https://apis.io/providers/lineitemlynx-com/).
 
